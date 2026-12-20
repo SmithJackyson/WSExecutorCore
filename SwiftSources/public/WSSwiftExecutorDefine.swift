@@ -33,6 +33,8 @@ public struct WSSwiftExecutorOptions {
   public let condition: WSExecutorCondition
   public let featureKey: [String]?
   public let experiment: [WSSwiftExecutorOptions.Experiment]?
+  public let retryCount: UInt8
+  public let disable: Bool
   
   public init(
     period: WSExecutorPeriod,
@@ -45,6 +47,8 @@ public struct WSSwiftExecutorOptions {
     condition: WSExecutorCondition = [],
     featureKey: [String]? = nil,
     experiment: [WSSwiftExecutorOptions.Experiment]? = nil,
+    retryCount: UInt8 = 0,
+    disable: Bool = false,
   ) {
     self.period = period
     self.priority = priority
@@ -56,6 +60,8 @@ public struct WSSwiftExecutorOptions {
     self.condition = condition
     self.featureKey = featureKey
     self.experiment = experiment
+    self.retryCount = retryCount
+    self.disable = disable
   }
 }
 
@@ -70,6 +76,8 @@ public typealias WSTupleExecutorOptions = (
   condition: UInt32,
   featureKey: WSSwiftExecutorList,
   experiment: WSSwiftExecutorExperiment,
+  retryCount: UInt8,
+  disable: Bool,
 )
 
 public typealias WSSwiftExecutorDescriptor = (

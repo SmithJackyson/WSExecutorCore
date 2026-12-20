@@ -102,6 +102,8 @@ typedef struct {
   WSExecutorCondition const condition;
   WSExecutorStringList const featureKey;
   WSExecutorExperimentList const experiment;
+  uint8_t const retryCount;
+  bool const disable;
 } WSExecutorOptions;
 
 typedef struct {
