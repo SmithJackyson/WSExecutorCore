@@ -97,7 +97,7 @@ typedef struct {
   WSExecutorString const _Nullable group;
   WSExecutorString const _Nullable targetClass;
   WSExecutorTime const delayTime;
-  WSExecutorTime const timeout;
+  WSExecutorTime const timeout;   // execute time out will be failed
   WSExecutorFlags const flags;
   WSExecutorCondition const condition;
   WSExecutorStringList const featureKey;
