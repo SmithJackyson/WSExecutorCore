@@ -29,11 +29,12 @@ public struct WSSwiftExecutorOptions {
   public let targetClass: String?
   public let delayTime: WSExecutorTime
   public let timeout: WSExecutorTime
-  public let flags: WSExecutorFlags
+  public let flag: WSExecutorFlag
   public let condition: WSExecutorCondition
   public let featureKey: [String]?
   public let experiment: [WSSwiftExecutorOptions.Experiment]?
   public let retryCount: UInt8
+  public let retryDelayTime: WSExecutorTime
   public let disable: Bool
   
   public init(
@@ -43,11 +44,12 @@ public struct WSSwiftExecutorOptions {
     targetClass: String? = nil,
     delayTime: WSExecutorTime = 0,
     timeout: WSExecutorTime = 0,
-    flags: WSExecutorFlags = [],
+    flag: WSExecutorFlag = [],
     condition: WSExecutorCondition = [],
     featureKey: [String]? = nil,
     experiment: [WSSwiftExecutorOptions.Experiment]? = nil,
     retryCount: UInt8 = 0,
+    retryDelayTime: WSExecutorTime = 0,
     disable: Bool = false,
   ) {
     self.period = period
@@ -56,11 +58,12 @@ public struct WSSwiftExecutorOptions {
     self.targetClass = targetClass
     self.delayTime = delayTime
     self.timeout = timeout
-    self.flags = flags
+    self.flag = flag
     self.condition = condition
     self.featureKey = featureKey
     self.experiment = experiment
     self.retryCount = retryCount
+    self.retryDelayTime = retryDelayTime
     self.disable = disable
   }
 }
@@ -72,11 +75,12 @@ public typealias WSTupleExecutorOptions = (
   targetClass: WSSwiftExecutorOptionalString,
   delayTime: WSExecutorTime,
   timeout: WSExecutorTime,
-  flags: UInt32,
+  flag: UInt32,
   condition: UInt32,
   featureKey: WSSwiftExecutorList,
   experiment: WSSwiftExecutorExperiment,
   retryCount: UInt8,
+  retryDelayTime: WSExecutorTime,
   disable: Bool,
 )
 

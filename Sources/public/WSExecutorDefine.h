@@ -84,11 +84,11 @@ typedef NS_OPTIONS(uint32_t, WSExecutorCondition) {
   WSExecutorConditionExperiment           = 1 << 5,
 };
 
-typedef NS_OPTIONS(uint32_t, WSExecutorFlags) {
-  WSExecutorFlagsNone        = 0,
-  WSExecutorFlagsAsync       = 1 << 0,
-  WSExecutorFlagsOnce        = 1 << 1,
-  WSExecutorFlagsInherit     = 1 << 2,      // subclass inherit from targetClass will call back
+typedef NS_OPTIONS(uint32_t, WSExecutorFlag) {
+  WSExecutorFlagNone        = 0,
+  WSExecutorFlagAsync       = 1 << 0,
+  WSExecutorFlagOnce        = 1 << 1,
+  WSExecutorFlagInherit     = 1 << 2,      // subclass inherit from targetClass will call back
 };
 
 typedef struct {
@@ -98,11 +98,12 @@ typedef struct {
   WSExecutorString const _Nullable targetClass;
   WSExecutorTime const delayTime;
   WSExecutorTime const timeout;   // execute time out will be failed
-  WSExecutorFlags const flags;
+  WSExecutorFlag const flag;
   WSExecutorCondition const condition;
   WSExecutorStringList const featureKey;
   WSExecutorExperimentList const experiment;
   uint8_t const retryCount;
+  WSExecutorTime const retryDelayTime;
   bool const disable;
 } WSExecutorOptions;
 
